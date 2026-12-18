@@ -1,0 +1,19 @@
+name: Generate ASCII Artwork
+
+on:
+    push
+
+jobs:
+    ascii_job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Chackout Repo
+              uses: actions/checkout@v7
+
+            - name: Checkout Repo Files
+              run: ls -ltra
+              
+            - name: Executing shell script
+              run: |
+                chmod +x ascii_script.sh
+                ./ascii_script.sh
